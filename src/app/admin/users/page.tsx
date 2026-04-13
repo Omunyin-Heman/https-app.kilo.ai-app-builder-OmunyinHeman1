@@ -13,6 +13,18 @@ const ROLE_LABELS: Record<UserRole, string> = {
   doctor: "Doctor",
   pharmacist: "Pharmacist",
   lab_technician: "Lab Technician",
+  nurse: "Nurse",
+  nurse_assistant: "Nurse Assistant",
+  physiotherapist: "Physiotherapist",
+  ortho_trauma: "Ortho & Trauma",
+  occ_therapist: "Occupational Therapist",
+  nutritionist: "Nutritionist",
+  radiology: "Radiology Tech",
+  xray: "X-Ray Tech",
+  front_office: "Front Office",
+  claims: "Claims Officer",
+  procurement: "Procurement Officer",
+  store: "Store Keeper",
 };
 
 export default function UsersPage() {

@@ -17,8 +17,9 @@ export default function DoctorPage() {
   const [form, setForm] = useState({
     patientId: "",
     triageId: "",
-    chiefComplaint: "",
-    historyOfPresentIllness: "",
+    presentingCondition: "",
+    historyOfPresentComplaint: "",
+    previousMedicalHistory: "",
     physicalExamination: "",
     clinicalNotes: "",
     referral: "",
@@ -44,31 +45,40 @@ export default function DoctorPage() {
 
   const handleNewConsult = () => {
     const patient = patients.find((p) => p.id === form.patientId);
-    if (!patient || !form.chiefComplaint) return;
+    if (!patient || !form.presentingCondition) return;
 
     const newConsult: Consultation = {
       id: `c${Date.now()}`,
       patientId: patient.id,
       patientName: `${patient.firstName} ${patient.lastName}`,
       patientNumber: patient.patientNumber,
+      doctorSpecialty: "General",
       triageId: form.triageId || undefined,
       doctorId: "u3",
       doctorName: "Dr. James Kariuki",
       consultationDate: new Date().toISOString(),
       status: diagnoses.length > 0 ? "Completed" : "In Progress",
-      chiefComplaint: form.chiefComplaint,
-      historyOfPresentIllness: form.historyOfPresentIllness,
+      history: {
+        presentingCondition: form.presentingCondition,
+        historyOfPresentComplaint: form.historyOfPresentComplaint,
+        previousMedicalHistory: form.previousMedicalHistory,
+        drugHistory: "",
+        allergyHistory: "",
+        familyHistory: "",
+        socialHistory: "",
+      },
       physicalExamination: form.physicalExamination,
       diagnoses,
       prescriptions,
       labRequests,
+      radiologyRequests: [],
       referral: form.referral || undefined,
       followUpDate: form.followUpDate || undefined,
       clinicalNotes: form.clinicalNotes,
     };
     setConsultations((prev) => [...prev, newConsult]);
     setShowNewConsult(false);
-    setForm({ patientId: "", triageId: "", chiefComplaint: "", historyOfPresentIllness: "", physicalExamination: "", clinicalNotes: "", referral: "", followUpDate: "" });
+    setForm({ patientId: "", triageId: "", presentingCondition: "", historyOfPresentComplaint: "", previousMedicalHistory: "", physicalExamination: "", clinicalNotes: "", referral: "", followUpDate: "" });
     setDiagnoses([]);
     setPrescriptions([]);
     setLabRequests([]);
@@ -238,14 +248,14 @@ export default function DoctorPage() {
 
           <div>
             <label className="block text-xs font-semibold text-slate-500 uppercase mb-1">Chief Complaint *</label>
-            <input value={form.chiefComplaint} onChange={(e) => setForm({ ...form, chiefComplaint: e.target.value })}
+            <input value={form.presentingCondition} onChange={(e) => setForm({ ...form, presentingCondition: e.target.value })}
               className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
               placeholder="Main presenting complaint" />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-500 uppercase mb-1">History of Present Illness</label>
-            <textarea value={form.historyOfPresentIllness} onChange={(e) => setForm({ ...form, historyOfPresentIllness: e.target.value })}
+            <label className="block text-xs font-semibold text-slate-500 uppercase mb-1">History of Present Complaint</label>
+            <textarea value={form.historyOfPresentComplaint} onChange={(e) => setForm({ ...form, historyOfPresentComplaint: e.target.value })}
               rows={3}
               className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 resize-none"
               placeholder="Detailed history..." />
