@@ -1,87 +1,88 @@
-# Active Context: Next.js Starter Template
+# Active Context: HMIS - Health Management Information System
 
 ## Current State
 
-**Template Status**: ✅ Ready for development
+**Project Status**: ✅ Full HMIS System Built & Production Build Passing
 
-The template is a clean Next.js 16 starter with TypeScript and Tailwind CSS 4. It's ready for AI-assisted expansion to build any type of application.
+A complete Health Management Information System (HMIS) built on Next.js 16 with TypeScript, Tailwind CSS 4, and lucide-react icons. All modules are functional with in-memory state management.
 
 ## Recently Completed
 
-- [x] Base Next.js 16 setup with App Router
-- [x] TypeScript configuration with strict mode
-- [x] Tailwind CSS 4 integration
-- [x] ESLint configuration
-- [x] Memory bank documentation
-- [x] Recipe system for common features
+- [x] Base Next.js 16 setup with App Router, TypeScript, Tailwind CSS 4
+- [x] HMIS Types & interfaces (`src/lib/types.ts`) - Patient, Triage, Consultation, Pharmacy, Lab, Drug, Requisition
+- [x] Mock data store (`src/lib/store.ts`) - Seeded data for all modules
+- [x] Shared components: `Sidebar`, `DashboardLayout`, `Modal`, `StatusBadge`, `StatCard`
+- [x] Login/Landing page (`/`) - Role-based quick access, demo accounts
+- [x] Admin Dashboard (`/admin`) - Stats, department status, drug alerts, activity log
+- [x] User Management (`/admin/users`) - CRUD for staff accounts
+- [x] Triage Module (`/triage`) - Patient registration, vitals, priority queue (Immediate/Urgent/Less Urgent/Non-Urgent)
+- [x] Doctor Console (`/doctor`) - Consultations, ICD diagnoses, prescriptions, lab requests
+- [x] Pharmacy (`/pharmacy`) - Prescription dispensing, stock alerts
+- [x] Laboratory (`/lab`) - Lab orders, sample collection, result entry with reference ranges
+- [x] Drug Management (`/drugs`) - Drug formulary, stock management, add/edit/stock update
+- [x] Requisitions (`/requisitions`) - Full workflow: Draft → Submitted → Approved → Issued → Received
+- [x] TypeScript typecheck: PASS
+- [x] ESLint lint: PASS
+- [x] Next.js production build: PASS (all 10 routes prerendered)
 
-## Current Structure
+## Architecture
 
-| File/Directory | Purpose | Status |
-|----------------|---------|--------|
-| `src/app/page.tsx` | Home page | ✅ Ready |
-| `src/app/layout.tsx` | Root layout | ✅ Ready |
-| `src/app/globals.css` | Global styles | ✅ Ready |
-| `.kilocode/` | AI context & recipes | ✅ Ready |
-
-## Current Focus
-
-The template is ready. Next steps depend on user requirements:
-
-1. What type of application to build
-2. What features are needed
-3. Design/branding preferences
-
-## Quick Start Guide
-
-### To add a new page:
-
-Create a file at `src/app/[route]/page.tsx`:
-```tsx
-export default function NewPage() {
-  return <div>New page content</div>;
-}
+```
+src/
+├── app/
+│   ├── page.tsx              # Login page
+│   ├── layout.tsx            # Root layout
+│   ├── globals.css           # Global styles
+│   ├── admin/
+│   │   ├── page.tsx          # Admin dashboard
+│   │   └── users/page.tsx    # User management
+│   ├── triage/page.tsx       # Triage module
+│   ├── doctor/page.tsx       # Doctor consultation
+│   ├── pharmacy/page.tsx     # Pharmacy dispensing
+│   ├── lab/page.tsx          # Laboratory
+│   ├── drugs/page.tsx        # Drug inventory
+│   └── requisitions/page.tsx # Requisitions
+├── components/
+│   ├── Sidebar.tsx
+│   ├── DashboardLayout.tsx
+│   ├── Modal.tsx
+│   ├── StatusBadge.tsx
+│   └── StatCard.tsx
+└── lib/
+    ├── types.ts              # All TypeScript interfaces
+    └── store.ts              # Mock data (in-memory)
 ```
 
-### To add components:
+## Tech Stack
 
-Create `src/components/` directory and add components:
-```tsx
-// src/components/ui/Button.tsx
-export function Button({ children }: { children: React.ReactNode }) {
-  return <button className="px-4 py-2 bg-blue-600 text-white rounded">{children}</button>;
-}
-```
+- **Framework**: Next.js 16 (App Router)
+- **Language**: TypeScript 5
+- **Styling**: Tailwind CSS 4
+- **Icons**: lucide-react 1.8
+- **State**: React useState (client-side in-memory)
+- **Auth**: Demo role-based login (no backend)
 
-### To add a database:
+## Demo Accounts (password: hmis2024)
 
-Follow `.kilocode/recipes/add-database.md`
+| Role | Email |
+|------|-------|
+| admin | admin@hmis.go.ke |
+| triage | triage@hmis.go.ke |
+| doctor | doctor@hmis.go.ke |
+| pharmacist | pharmacy@hmis.go.ke |
+| lab_technician | lab@hmis.go.ke |
 
-### To add API routes:
+## HMIS Modules Implemented
 
-Create `src/app/api/[route]/route.ts`:
-```tsx
-import { NextResponse } from "next/server";
-
-export async function GET() {
-  return NextResponse.json({ message: "Hello" });
-}
-```
-
-## Available Recipes
-
-| Recipe | File | Use Case |
-|--------|------|----------|
-| Add Database | `.kilocode/recipes/add-database.md` | Data persistence with Drizzle + SQLite |
-
-## Pending Improvements
-
-- [ ] Add more recipes (auth, email, etc.)
-- [ ] Add example components
-- [ ] Add testing setup recipe
+1. **Triage**: Patient registration (demographics, insurance, blood group, allergies), vitals (BP, pulse, temp, SpO2, weight, height, BMI), 4-level priority classification (Immediate/Urgent/Less Urgent/Non-Urgent), queue management
+2. **Doctor**: Consultation form, HPI, physical exam, ICD-10 diagnoses, drug prescriptions, lab investigation requests, referrals, follow-up dates
+3. **Pharmacy**: Prescription queue, dispensing workflow, drug availability check, stock alerts
+4. **Laboratory**: Test request tracking, sample collection, processing, result entry with reference ranges and flags
+5. **Drugs**: Drug formulary, category/formulation/strength tracking, stock management, expiry tracking, reorder levels
+6. **Requisitions**: Full approval workflow, department-based requisitions, item quantity management
 
 ## Session History
 
 | Date | Changes |
 |------|---------|
-| Initial | Template created with base setup |
+| 2026-04-13 | Full HMIS system built from scratch - all 7 modules implemented |
